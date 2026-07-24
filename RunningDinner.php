@@ -96,7 +96,6 @@ class RunningDinnerApp
 
         foreach ($borde as $bord) {
             if (count($schema[$ret][$bord]) < $this->gaesteParPrVaert && $this->erPlaceringGyldig($par, $ret, $bord, $schema, $moedtePar, $besoegteBorde)) {
-
                 $schema[$ret][$bord][] = $par;
                 $besoegteBorde[$par][$ret][$bord] = true;
 
@@ -227,7 +226,7 @@ for ($i = 12; $i <= 60; $i += 3) {
             font-size: 12pt;
         }
 
-        <?php foreach ($skrifttyper as $skrifttype => $font_stack): ?>
+        <?php foreach ($skrifttyper as $skrifttype => $font_stack) : ?>
         body:has(input[value="<?= htmlspecialchars($skrifttype) ?>"]:checked) {
             --seddel-skrifttype: <?= $font_stack ?>;
         }
@@ -585,10 +584,10 @@ for ($i = 12; $i <= 60; $i += 3) {
 
     <header class="no-print">
         <h1>Hans' magiske »<span class="neon-text">Running Dinner</span>«-generator</h1>
-        <?php if (!empty($fejl)): ?>
+        <?php if (!empty($fejl)) : ?>
             <aside class="fejl">
                 <ul class="error-list">
-                    <?php foreach ($fejl as $f): ?>
+                    <?php foreach ($fejl as $f) : ?>
                         <li><?= htmlspecialchars($f) ?></li>
                     <?php endforeach; ?>
                 </ul>
@@ -597,7 +596,7 @@ for ($i = 12; $i <= 60; $i += 3) {
     </header>
 
     <!-- TRIN 1: INDTAST ANTAL PAR OG VÆRTER -->
-    <?php if ($step == 1): ?>
+    <?php if ($step == 1) : ?>
         <article class="card no-print">
             <h2>1. Vælg antal deltagere</h2>
             <form method="post">
@@ -607,7 +606,7 @@ for ($i = 12; $i <= 60; $i += 3) {
                 <div class="form-group">
                     <label for="antal_par">Antal tilmeldte gæstepar i alt:</label>
                     <select id="antal_par" name="antal_par" required>
-                        <?php foreach ($gyldigeAntal as $antal): ?>
+                        <?php foreach ($gyldigeAntal as $antal) : ?>
                             <option value="<?= $antal ?>" <?= $antal == $antalPar ? 'selected' : '' ?>>
                                 <?= $antal ?> gæstepar
                             </option>
@@ -672,7 +671,7 @@ for ($i = 12; $i <= 60; $i += 3) {
     <?php endif; ?>
 
     <!-- TRIN 2: INDTAST VÆRTERNES OPLYSNINGER -->
-    <?php if ($step == 2): ?>
+    <?php if ($step == 2) : ?>
         <article class="card no-print">
             <h2>2. Indtast navne og adresser på værterne</h2>
             <p class="instruktion">Systemet har beregnet, at med <strong><?= $antalPar ?> gæstepar</strong> i alt, skal der bruges <strong><?= $antalVaerter ?> værter</strong>, som får <strong><?= $gaesteParPrVaert ?> gæstepar</strong> til bords per ret.</p>
@@ -682,7 +681,7 @@ for ($i = 12; $i <= 60; $i += 3) {
                 <input type="hidden" name="antal_par" value="<?= $antalPar ?>">
                 <input type="hidden" name="antal_vaerter" value="<?= $antalVaerter ?>">
 
-                <?php for ($i = 0; $i < $antalVaerter; $i++): ?>
+                <?php for ($i = 0; $i < $antalVaerter; $i++) : ?>
                     <div class="vaert-card">
                         <h3>Vært #<?= $i + 1 ?></h3>
                         <div class="form-group">
@@ -717,13 +716,13 @@ for ($i = 12; $i <= 60; $i += 3) {
     <?php endif; ?>
 
     <!-- TRIN 3: VISNING AF KØREPLAN OG PRINT-SEDLER -->
-    <?php if ($step == 3): ?>
+    <?php if ($step == 3) : ?>
         <nav class="no-print">
             <details>
                 <summary>Justér skrifttype på sedler</summary>
                 <fieldset>
                     <legend>Skrifttyper</legend>
-                    <?php foreach ($skrifttyper as $skrifttype => $font_stack): ?>
+                    <?php foreach ($skrifttyper as $skrifttype => $font_stack) : ?>
                     <label style="font-family: <?= htmlspecialchars($font_stack) ?>;">
                         <input 
                         type="radio" 
@@ -743,7 +742,7 @@ for ($i = 12; $i <= 60; $i += 3) {
                 <input type="hidden" name="step" value="2">
                 <input type="hidden" name="antal_par" value="<?= htmlspecialchars((string)$antalPar) ?>">
                 <input type="hidden" name="antal_vaerter" value="<?= htmlspecialchars((string)$antalVaerter) ?>">
-                <?php for ($i = 0; $i < $antalVaerter; $i++): ?>
+                <?php for ($i = 0; $i < $antalVaerter; $i++) : ?>
                     <input type="hidden" name="vaerter[<?= $i ?>][navn]" value="<?= htmlspecialchars($vaerterData[$i]['navn'] ?? '') ?>">
                     <input type="hidden" name="vaerter[<?= $i ?>][adresse]" value="<?= htmlspecialchars($vaerterData[$i]['adresse'] ?? '') ?>">
                     <input type="hidden" name="vaerter[<?= $i ?>][transport]" value="<?= htmlspecialchars($vaerterData[$i]['transport'] ?? 'nej') ?>">
@@ -770,12 +769,12 @@ for ($i = 12; $i <= 60; $i += 3) {
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($parRute as $parId => $rute): ?>
+                <?php foreach ($parRute as $parId => $rute) : ?>
                     <tr>
                         <td><strong>Par #<?= $parId ?></strong></td>
-                        <?php foreach ($rute as $retIdx => $vIdx): ?>
+                        <?php foreach ($rute as $retIdx => $vIdx) : ?>
                             <td>
-                                <?php if (($vaerterData[$vIdx]['transport'] ?? 'nej') === 'ja'): ?>
+                                <?php if (($vaerterData[$vIdx]['transport'] ?? 'nej') === 'ja') : ?>
                                     <span class="transport-icon" aria-label="Transport nødvendig">&#x1F695;&#xFE0E;</span>
                                 <?php endif; ?>
                                 <strong><?= htmlspecialchars($vaerterData[$vIdx]['navn']) ?></strong>
@@ -797,10 +796,10 @@ for ($i = 12; $i <= 60; $i += 3) {
             <p class="instruktion">Disse udleveres tilfældigt til gæsterne ved start. De fortæller, hvor der skal spises forret.</p>
         </header>
 
-        <?php foreach ($parRute as $parId => $rute):
+        <?php foreach ($parRute as $parId => $rute) :
             $startVaertIdx = $rute[0];
             $startVaert = $vaerterData[$startVaertIdx];
-        ?>
+            ?>
             <section class="seddel">
                 <h3>Velkommen til Running Dinner!</h3>
                 <p>I er nu <strong>Par #<?= $parId ?></strong>. Vi lægger ud med <strong>forretten</strong>, som I vil få serveret hos:</p>
@@ -808,9 +807,9 @@ for ($i = 12; $i <= 60; $i += 3) {
                     <strong><?= htmlspecialchars($startVaert['navn']) ?></strong><br>
                     <?= htmlspecialchars($startVaert['adresse']) ?>
                 </p>
-                <?php if (($startVaert['transport'] ?? 'nej') === 'ja'): ?>
+                <?php if (($startVaert['transport'] ?? 'nej') === 'ja') : ?>
                                 <p class="transport-note">I bliver hentet her ved forsamlingshuset</p>
-                            <?php endif; ?>
+                <?php endif; ?>
             </section>
         <?php endforeach; ?>
 
@@ -826,15 +825,17 @@ for ($i = 12; $i <= 60; $i += 3) {
         <?php
         $retter = ['Forret', 'Hovedret', 'Dessert'];
 
-        foreach ($schema as $retIdx => $borde):
-            if ($retIdx >= 2) continue;
+        foreach ($schema as $retIdx => $borde) :
+            if ($retIdx >= 2) {
+                continue;
+            }
 
             $retNavn = $retter[$retIdx];
             $naesteRetNavn = $retter[$retIdx + 1];
-        ?>
+            ?>
             <h3 class="no-print">Kuverter der skal åbnes efter: <?= htmlspecialchars($retNavn) ?></h3>
 
-            <?php foreach ($borde as $vaertIdx => $parListe): ?>
+            <?php foreach ($borde as $vaertIdx => $parListe) : ?>
                 <div class="page-break"></div>
                 <?php $nuvaerendeVaert = $vaerterData[$vaertIdx]; ?>
 
@@ -844,7 +845,7 @@ for ($i = 12; $i <= 60; $i += 3) {
                         <p class="instruktion">Udleveres til gæsterne, når de er færdige med <strong><?= htmlspecialchars(mb_strtolower($retNavn)) ?>ten</strong>:</p>
                     </header>
 
-                    <?php foreach ($parListe as $parId): ?>
+                    <?php foreach ($parListe as $parId) : ?>
                         <?php
                         $naesteVaertIdx = $parRute[$parId][$retIdx + 1];
                         $naesteVaert = $vaerterData[$naesteVaertIdx];
@@ -856,7 +857,7 @@ for ($i = 12; $i <= 60; $i += 3) {
                                 <strong><?= htmlspecialchars($naesteVaert['navn']) ?></strong><br>
                                 <?= htmlspecialchars($naesteVaert['adresse']) ?>
                             </p>
-                            <?php if (($naesteVaert['transport'] ?? 'nej') === 'ja'): ?>
+                            <?php if (($naesteVaert['transport'] ?? 'nej') === 'ja') : ?>
                                 <p class="transport-note">I bliver hentet ved forsamlingshuset</p>
                             <?php endif; ?>
                         </section>
