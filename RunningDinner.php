@@ -333,7 +333,9 @@ for ($i = 12; $i <= 60; $i += 3) {
         input[type="text"],
         input[type="number"] {
             box-sizing: border-box;
-            min-width: 50ch;
+            width: 100%;
+            max-width: 50ch;
+            min-height: 44px;
             padding: 8px;
             border: 1px solid var(--farve-kanter);
             border-radius: 4px;
@@ -362,6 +364,7 @@ for ($i = 12; $i <= 60; $i += 3) {
             cursor: pointer;
             font-size: 16px;
             margin-top: 10px;
+            min-height: 44px;
         }
 
         button:hover {
@@ -374,6 +377,7 @@ for ($i = 12; $i <= 60; $i += 3) {
                 background: var(--farve-accent-bg);
                 font-size: 0.9em;
                 color: var(--farve-accent);
+                border: 1pt solid var(--farve-accent);
             }
 
             button:hover {
@@ -709,8 +713,10 @@ for ($i = 12; $i <= 60; $i += 3) {
                 <?php endfor; ?>
 
                 <button type="submit">Generér »Running Dinner«-plan &rarr;</button>
-                <br><br>
-                <a href="?" onclick="if(confirm('Alle oplysninger går tabt. Sikker?')) window.location='?'; return false;">Fortryd og start forfra</a>
+                <br>
+                <div class="returknapper">
+                    <button type="button" onclick="if(confirm('Alle oplysninger går tabt. Sikker?')) window.location='?';">⟳ Fortryd og start forfra</button>
+                </div>
             </form>
         </article>
     <?php endif; ?>
@@ -757,8 +763,8 @@ for ($i = 12; $i <= 60; $i += 3) {
         </nav>
 
         <!-- ARRANGØROVERSIGT -->
-        <h2>Arrangøroversigt (Fortrolig)</h2>
-        <p class="instruktion">Overblik over <?= $antalPar ?> gæstepar fordelt hos <?= $antalVaerter ?> værter (<?= $gaesteParPrVaert ?> gæstepar pr. vært).</p>
+        <h2>»Running Dinner«-plan (Fortrolig)</h2>
+        <p class="instruktion">Oversigt til arrangørerne over <?= $antalPar ?> gæstepar fordelt hos <?= $antalVaerter ?> værter (<?= $gaesteParPrVaert ?> gæstepar pr. vært).</p>
         <table>
             <thead>
                 <tr>
