@@ -156,54 +156,69 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$step = $_POST['step'] ?? 1;
+$step = (int)($_POST['step'] ?? 1);
+if (!in_array($step, [1, 2, 3], true)) {
+    $step = 1;
+}
 $fejl = [];
 $parRute = [];
 $schema = [];
 
-$antalPar = (int)($_POST['antal_par'] ?? 12);
-
 // Fast ratio: 3 gæstepar pr. vært
 $gaesteParPrVaert = 3;
+$gyldigeAntal = range(12, 60, $gaesteParPrVaert);
 
 $app = new RunningDinnerApp($gaesteParPrVaert);
-$antalVaerter = (int)($_POST['antal_vaerter'] ?? (int)ceil($antalPar / $gaesteParPrVaert));
-$vaerterData = $_POST['vaerter'] ?? [];
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if ($step == 2) {
-        $fejl = $app->validerTilmeldte($antalPar, $antalVaerter);
-        if (empty($fejl) && empty($vaerterData)) {
-            for ($i = 0; $i < $antalVaerter; $i++) {
-                $vaerterData[$i] = ['navn' => '', 'adresse' => ''];
-            }
-        } elseif (!empty($fejl)) {
-            $step = 1;
-        }
-    } elseif ($step == 3) {
-        try {
-            $schema = $app->genererSchema($antalPar);
+// Kun antal fra dropdown-menuen accepteres
+$antalPar = (int)($_POST['antal_par'] ?? 12);
+if (!in_array($antalPar, $gyldigeAntal, true)) {
+    $fejl[] = 'Vælg et gyldigt antal gæstepar.';
+    $antalPar = 12;
+    $step = 1;
+}
 
-            $parRute = [];
-            foreach ($schema as $retIdx => $borde) {
-                foreach ($borde as $vaertIdx => $parListe) {
-                    foreach ($parListe as $parId) {
-                        $parRute[$parId][$retIdx] = $vaertIdx;
-                    }
-                }
-            }
-            ksort($parRute);
-        } catch (Exception $e) {
-            $fejl[] = $e->getMessage();
+// Antal værter beregnes altid på serveren
+$antalVaerter = intdiv($antalPar, $gaesteParPrVaert);
+
+// Læs kun de forventede værter og felter
+$vaerterInput = $_POST['vaerter'] ?? [];
+$vaerterData = [];
+for ($i = 0; $i < $antalVaerter; $i++) {
+    $navn = $vaerterInput[$i]['navn'] ?? '';
+    $adresse = $vaerterInput[$i]['adresse'] ?? '';
+    $vaerterData[$i] = [
+        'navn' => is_string($navn) ? trim($navn) : '',
+        'adresse' => is_string($adresse) ? trim($adresse) : '',
+        'transport' => ($vaerterInput[$i]['transport'] ?? 'nej') === 'ja' ? 'ja' : 'nej',
+    ];
+}
+
+if ($step === 3) {
+    foreach ($vaerterData as $i => $vaert) {
+        if ($vaert['navn'] === '' || $vaert['adresse'] === '') {
+            $fejl[] = 'Vært #' . ($i + 1) . ' mangler navn eller adresse.';
             $step = 2;
         }
     }
 }
 
-// Generér gyldige valgmuligheder for dropdown
-$gyldigeAntal = [];
-for ($i = 12; $i <= 60; $i += 3) {
-    $gyldigeAntal[] = $i;
+if ($step === 3) {
+    try {
+        $schema = $app->genererSchema($antalPar);
+
+        foreach ($schema as $retIdx => $borde) {
+            foreach ($borde as $vaertIdx => $parListe) {
+                foreach ($parListe as $parId) {
+                    $parRute[$parId][$retIdx] = $vaertIdx;
+                }
+            }
+        }
+        ksort($parRute);
+    } catch (Exception $e) {
+        $fejl[] = $e->getMessage();
+        $step = 2;
+    }
 }
 
 ?>
@@ -878,6 +893,7 @@ for ($i = 12; $i <= 60; $i += 3) {
 <footer class="no-print">
         <hr>
         <p>Generatoren er udviklet af <a href="https://github.com/hhjuhl/" target="_blank">Hans Henrik Juhl</a>. Den oprindelige kode blev lavet i 2019 som et bash-script, der spyttede en csv-fil ud til brevfletning. I 2026 blev den opdateret til PHP og fik noget så eksotisk som en brugerflade, så almindelige dødelige også kan være med.</p>
+</footer>
 </body>
 
 </html>
