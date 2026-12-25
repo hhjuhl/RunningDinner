@@ -587,7 +587,6 @@ if ($step === 3) {
                 box-sizing: border-box;
                 width: 100%;
                 min-height: 0;
-                max-height: calc(297mm - 30mm);
                 display: flex;
                 flex-direction: column;
                 page-break-inside: avoid;
@@ -600,8 +599,14 @@ if ($step === 3) {
             }
 
             article .seddel {
-                min-height: 60mm;
-                padding-block: 6mm;
+                box-sizing: border-box;
+                flex: 0 0 auto;
+                min-height: 78mm;
+                padding-block: 4mm;
+            }
+
+            article .seddel > * {
+                margin-block: 1.5mm;
             }
         }
     </style>
@@ -878,6 +883,16 @@ if ($step === 3) {
                         <?php
                         $naesteVaertIdx = $parRute[$parId][$retIdx + 1];
                         $naesteVaert = $vaerterData[$naesteVaertIdx];
+
+                        // Al transport går via forsamlingshuset
+                        $transportFra = $nuvaerendeVaert['transport'] === 'ja';
+                        $transportTil = $naesteVaert['transport'] === 'ja';
+                        $transportTekst = match (true) {
+                            $transportFra && $transportTil => 'I bliver hentet her og kørt til forsamlingshuset, hvor I bliver hentet igen og kørt til jeres næste vært.',
+                            $transportFra => 'I bliver hentet her og kørt til forsamlingshuset. Derfra går I selv til jeres næste vært.',
+                            $transportTil => 'Gå til forsamlingshuset, hvor I bliver hentet og kørt til jeres næste vært.',
+                            default => '',
+                        };
                         ?>
                         <section class="seddel">
                             <h3>Kære Par #<?= $parId ?></h3>
@@ -886,8 +901,8 @@ if ($step === 3) {
                                 <strong><?= htmlspecialchars($naesteVaert['navn']) ?></strong><br>
                                 <?= htmlspecialchars($naesteVaert['adresse']) ?>
                             </p>
-                            <?php if (($naesteVaert['transport'] ?? 'nej') === 'ja') : ?>
-                                <p class="transport-note">I bliver hentet ved forsamlingshuset</p>
+                            <?php if ($transportTekst !== '') : ?>
+                                <p class="transport-note"><?= htmlspecialchars($transportTekst) ?></p>
                             <?php endif; ?>
                         </section>
                     <?php endforeach; ?>
