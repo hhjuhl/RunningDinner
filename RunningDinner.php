@@ -2,6 +2,7 @@
 
 // Copyright © 2019-2026 Hans Henrik Juhl
 // SPDX-License-Identifier: GPL-3.0-only
+// Version: 1.1.0
 
 session_start();
 
