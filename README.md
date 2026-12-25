@@ -82,3 +82,9 @@ http://localhost:8000/RunningDinner.php
 Generatoren er udviklet af Hans Henrik Juhl. Den oprindelige kode blev lavet i 2019 som et lille bash-script, der spyttede en csv-fil ud til brevfletning. Det var der næppe andre end Hans, der forstod at bruge. I 2026 blev den opdateret til PHP og fik noget så eksotisk som en brugerflade, så almindelige dødelige også kan være med.
 
 Den store kunstige elektronhjerne har hjulpet med at finde fejl, men ellers er dette projekt skrevet på den klassiske »sammenstyk bidder som andre har lavet, søg på StackExchange, råb af skærmen«-metode.
+
+## Licens
+
+Copyright © 2019-2026 Hans Henrik Juhl
+
+Generatoren er fri software og udgives under [GNU General Public License version 3](LICENSE). Du må bruge, ændre og dele den, men deler du en ændret udgave, skal den også udgives under GPL version 3.
