@@ -1,5 +1,8 @@
 <?php
 
+// Copyright © 2019-2026 Hans Henrik Juhl
+// SPDX-License-Identifier: GPL-3.0-only
+
 session_start();
 
 // Skrifttyper til udskriftssedler
