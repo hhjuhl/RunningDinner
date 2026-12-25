@@ -150,11 +150,8 @@ if (empty($_SESSION['csrf_token'])) {
 }
 
 // Validér CSRF-token ved POST-anmodning
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (empty($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-        die('CSRF token validation failed');
-    }
-}
+$token = $_POST['csrf_token'] ?? '';
+$tokenGyldigt = is_string($token) && hash_equals($_SESSION['csrf_token'], $token);
 
 $step = (int)($_POST['step'] ?? 1);
 if (!in_array($step, [1, 2, 3], true)) {
@@ -192,6 +189,12 @@ for ($i = 0; $i < $antalVaerter; $i++) {
         'adresse' => is_string($adresse) ? trim($adresse) : '',
         'transport' => ($vaerterInput[$i]['transport'] ?? 'nej') === 'ja' ? 'ja' : 'nej',
     ];
+}
+
+// Udløbet session: vis trin 2 igen med de indtastede oplysninger og et nyt token
+if ($step === 3 && !$tokenGyldigt) {
+    $fejl[] = 'Siden har været åben for længe. Dine oplysninger er bevaret. Tryk på »Generér« igen.';
+    $step = 2;
 }
 
 if ($step === 3) {
