@@ -849,7 +849,7 @@ if ($step === 3) {
                 <article>
                     <header>
                         <h4>Mappe/Kuverter til vært: <?= htmlspecialchars($nuvaerendeVaert['navn']) ?></h4>
-                        <p class="instruktion">Udleveres til gæsterne, når de er færdige med <strong><?= htmlspecialchars(mb_strtolower($retNavn)) ?>ten</strong>:</p>
+                        <p class="instruktion">Udleveres til gæsterne, når de er færdige med <strong><?= htmlspecialchars(strtolower($retNavn)) ?>ten</strong>:</p>
                     </header>
 
                     <?php foreach ($parListe as $parId) : ?>
@@ -859,7 +859,7 @@ if ($step === 3) {
                         ?>
                         <section class="seddel">
                             <h3>Kære Par #<?= $parId ?></h3>
-                            <p>Vi håber at I nød <?= htmlspecialchars(mb_strtolower($retNavn)) ?>ten. I skal nu videre til <strong><?= htmlspecialchars(mb_strtolower($naesteRetNavn)) ?></strong> hos:</p>
+                            <p>Vi håber at I nød <?= htmlspecialchars(strtolower($retNavn)) ?>ten. I skal nu videre til <strong><?= htmlspecialchars(strtolower($naesteRetNavn)) ?></strong> hos:</p>
                             <p class="seddel-vaert">
                                 <strong><?= htmlspecialchars($naesteVaert['navn']) ?></strong><br>
                                 <?= htmlspecialchars($naesteVaert['adresse']) ?>
