@@ -357,16 +357,9 @@ if ($step === 3) {
             background: #fff;
         }
 
-        .readonly-input {
+        input.readonly-input {
             background-color: #f5f5f5;
             color: #707070;
-        }
-
-        input:read-only,
-        textarea:read-only {
-            background-color: #f5f5f5;
-            color: #707070;
-            border-color: var(--farve-kanter);
             cursor: not-allowed;
         }
 
@@ -408,6 +401,18 @@ if ($step === 3) {
 
         .font-option {
             font-family: inherit;
+        }
+
+        .transport-valg {
+            border: 0;
+            padding: 0;
+            margin-inline: 0;
+        }
+
+        .transport-valg legend {
+            padding: 0;
+            margin-bottom: 5px;
+            font-weight: bold;
         }
 
         .transport-options {
@@ -704,15 +709,15 @@ if ($step === 3) {
                     <div class="vaert-card">
                         <h3>Vært #<?= $i + 1 ?></h3>
                         <div class="form-group">
-                            <label>Navn(e):</label>
-                            <input type="text" name="vaerter[<?= $i ?>][navn]" value="<?= htmlspecialchars($vaerterData[$i]['navn'] ?? 'Vært ' . ($i + 1)) ?>" required>
+                            <label for="vaert_<?= $i ?>_navn">Navn(e):</label>
+                            <input type="text" id="vaert_<?= $i ?>_navn" name="vaerter[<?= $i ?>][navn]" value="<?= htmlspecialchars($vaerterData[$i]['navn'] ?? 'Vært ' . ($i + 1)) ?>" required>
                         </div>
                         <div class="form-group">
-                            <label>Adresse:</label>
-                            <input type="text" name="vaerter[<?= $i ?>][adresse]" value="<?= htmlspecialchars($vaerterData[$i]['adresse'] ?? 'Vejnavn ' . ($i + 1)) ?>" required>
+                            <label for="vaert_<?= $i ?>_adresse">Adresse:</label>
+                            <input type="text" id="vaert_<?= $i ?>_adresse" name="vaerter[<?= $i ?>][adresse]" value="<?= htmlspecialchars($vaerterData[$i]['adresse'] ?? 'Vejnavn ' . ($i + 1)) ?>" required>
                         </div>
-                        <div class="form-group">
-                            <label>Er der behov for transport?</label>
+                        <fieldset class="form-group transport-valg">
+                            <legend>Er der behov for transport?</legend>
                             <div class="transport-options">
                                 <label class="transport-option">
                                     <input type="radio" name="vaerter[<?= $i ?>][transport]" value="nej" <?= (($vaerterData[$i]['transport'] ?? 'nej') === 'nej') ? 'checked' : '' ?>>
@@ -723,7 +728,7 @@ if ($step === 3) {
                                     Ja
                                 </label>
                             </div>
-                        </div>
+                        </fieldset>
                     </div>
                 <?php endfor; ?>
 
