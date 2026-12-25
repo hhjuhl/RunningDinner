@@ -26,27 +26,6 @@ class RunningDinnerApp
     }
 
     /**
-     * Validerer om antal par og værter går op.
-     */
-    public function validerTilmeldte(int $antalPar, int $antalVaerter): array
-    {
-        $fejl = [];
-        $pkr = $this->gaesteParPrVaert;
-
-        if ($antalPar % $pkr !== 0) {
-            $forventet = (int)(ceil($antalPar / $pkr) * $pkr);
-            $fejl[] = "Antal tilmeldte par ($antalPar) skal gå op med $pkr gæstepar pr. vært. Nærmeste fungerende antal er $forventet par.";
-        }
-
-        $paakraevetVaerterPrRet = $antalPar / $pkr;
-        if ($antalVaerter < $paakraevetVaerterPrRet) {
-            $fejl[] = "Der skal bruges mindst $paakraevetVaerterPrRet værter pr. ret til $antalPar par. Du har angivet $antalVaerter værter.";
-        }
-
-        return $fejl;
-    }
-
-    /**
      * Genererer en gyldig køreplan via randomiserede forsøg (Las Vegas algoritme).
      */
     public function genererSchema(int $antalPar): array
@@ -252,7 +231,6 @@ if ($step === 3) {
 
         /* Base document styles */
         body {
-            background: hsl(from var(--farve-accent) h s calc(l - 10%));
             font-family: var(--skrifttype);
             margin: 30px;
             color: var(--farve-tekst);
